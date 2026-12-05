@@ -1,0 +1,10 @@
+{
+  "name": "@threeport/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "threeport CLI. The binary name is threeport. Implementation starts at Milestone 1.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

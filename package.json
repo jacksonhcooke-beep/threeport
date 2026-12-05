@@ -1,0 +1,21 @@
+{
+  "name": "threeport",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Headless CLI toolchain and native C++20 runtime that compiles Three.js games into Windows PC GDK and Xbox Series X|S binaries.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacksonhcooke-beep/threeport.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "cli",
+    "sdk"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate-json.mjs",
+    "lint": "npm run validate"
+  }
+}

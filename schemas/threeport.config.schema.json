@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jacksonhcooke-beep/threeport/blob/main/schemas/threeport.config.schema.json",
+  "title": "threeport project configuration",
+  "description": "JSON Schema for threeport.config.json. Unknown properties are rejected. The xbox block is optional and is required in full when present.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "entry", "assetsDir", "resolution", "fixedTimestepMs"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Game project name."
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "description": "TypeScript entry module, relative to the project root."
+    },
+    "assetsDir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Directory of assets packed into game.pak."
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Framebuffer width in pixels."
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Framebuffer height in pixels."
+        }
+      }
+    },
+    "fixedTimestepMs": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Fixed simulation timestep in milliseconds."
+    },
+    "xbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["titleId", "msaAppId", "publisherDisplayName"],
+      "properties": {
+        "titleId": {
+          "type": "string",
+          "pattern": "^[0-9A-Fa-f]{8}$",
+          "description": "8-digit hexadecimal Xbox title ID."
+        },
+        "msaAppId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
+          "description": "Microsoft account application ID (UUID)."
+        },
+        "publisherDisplayName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Publisher name shown for the title."
+        }
+      }
+    }
+  }
+}

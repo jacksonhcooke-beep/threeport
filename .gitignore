@@ -1,0 +1,28 @@
+# Specified by the project brief
+build/
+dist/
+artifacts/
+.env
+.env.*
+!.env.example
+
+# Node workspace
+node_modules/
+
+# CMake local state
+CMakeUserPresets.json
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+*.user
+*.suo
+
+# Logs
+*.log
+npm-debug.log*

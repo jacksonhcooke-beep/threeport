@@ -1,0 +1,36 @@
+# Scaffold CI validates JSON and schemas/threeport.config.schema.json.
+# Windows GDK build, lint, and threeport check jobs are added with the
+# milestones that implement them. This workflow must stay green without a GDK.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate JSON and config schema
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Confirm CLAUDE.md mirrors AGENTS.md
+        run: |
+          if [ -L CLAUDE.md ]; then
+            test "$(readlink CLAUDE.md)" = "AGENTS.md"
+          else
+            cmp -s CLAUDE.md AGENTS.md
+          fi
+
+      - name: Validate JSON documents and threeport config schema
+        run: npm run validate
